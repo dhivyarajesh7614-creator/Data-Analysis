@@ -1,18 +1,33 @@
-Data Analytics & Machine Learning Portfolio (codealpha_tasks)A unified collection of four end-to-end Python data analytics and NLP projects covering web scraping, exploratory data analysis (EDA), business data visualization, and sentiment/emotion analysis.Repository Structurecodealpha_tasks/
+# Data Analytics & Machine Learning Portfolio
+
+A collection of four end-to-end Python projects demonstrating practical applications of **Data Analytics, Web Scraping, Exploratory Data Analysis (EDA), Data Visualization, and Natural Language Processing (NLP).**
+
+This repository showcases the complete data analysis workflow, from collecting and cleaning raw data to performing statistical analysis, generating meaningful visualizations, extracting insights, and presenting data-driven conclusions.
+
+---
+
+## 📁 Repository Structure
+
+```text
+Data-Analysis/
+│
 ├── .gitignore
 ├── README.md
+│
 ├── Task1_Web_Scraping/
 │   ├── output/
 │   │   ├── books_dataset.csv
 │   │   └── scraping_summary.csv
 │   ├── requirements.txt
 │   └── web_scraping.py
+│
 ├── Task2_EDA/
 │   ├── WA_Fn-UseC_-Telco-Customer-Churn.csv
 │   ├── eda_analysis.py
 │   ├── requirements.txt
 │   ├── telco_eda_dashboard.png
 │   └── trends_patterns_anomalies.png
+│
 ├── Task3_Data_Visualization/
 │   ├── Task3_Output/
 │   │   ├── business_insights.txt
@@ -36,6 +51,7 @@ Data Analytics & Machine Learning Portfolio (codealpha_tasks)A unified collectio
 │   ├── Sample - Superstore.csv
 │   ├── requirements.txt
 │   └── task3_visualization.py
+│
 └── Task4_Sentiment_Analysis/
     ├── data/
     │   └── raw/
@@ -56,16 +72,467 @@ Data Analytics & Machine Learning Portfolio (codealpha_tasks)A unified collectio
         ├── run_analysis.py
         ├── sentiment_analyzer.py
         └── visualizations.py
-Overview of TasksTaskFocus AreaDataset / TargetCore LibrariesTask 1Web Scraping & Data CleaningBooks to Scrape (books.toscrape.com)requests, beautifulsoup4, pandasTask 2Exploratory Data Analysis & Hypothesis TestingWA_Fn-UseC_-Telco-Customer-Churn.csvpandas, numpy, scipy, matplotlib, seabornTask 3Business Intelligence & Data StorytellingSample - Superstore.csvpandas, numpy, matplotlib, seabornTask 4Sentiment Analysis & Emotion DetectionTweets.csv (US Airline Tweets)pandas, nltk (VADER), NRCLex, scikit-learn, matplotlib, seabornTask 1: Web Scraping (Task1_Web_Scraping)ObjectiveBuild a polite, structured web scraping pipeline to extract book catalog data across multiple pages, clean and validate the records, and export both the full dataset and summary statistics.Key Implementation Details (web_scraping.py)HTTP Session & Pagination: Uses a persistent requests.Session() with a custom User-Agent header (EducationalScraper/1.0) and a 1-second delay (REQUEST_DELAY = 1) between requests across up to MAX_PAGES = 5 pages.Data Extraction: Parses article.product_pod elements with BeautifulSoup to extract:Book TitlePrice (£) (cleaned numeric float)Rating (numeric 1–5 mapped from One–Five) and Rating CategoryAvailabilityProduct URL (resolved via urljoin)Source PageCleaning & Validation: Drops duplicate titles, enforces numeric types, removes null entries, and validates price (>= 0) and rating (1–5) bounds.Analysis: Prints dataset info, price statistics (mean, min, max), rating distribution, availability counts, and page-wise collection counts.Outputs (Task1_Web_Scraping/output/)books_dataset.csv — Cleaned book records (UTF-8 with BOM).scraping_summary.csv — Key summary metrics (total books, average/min/max price, average rating, unique ratings, missing values).How to Runcd Task1_Web_Scraping
+```
+
+---
+
+## 📌 Project Overview
+
+This portfolio consists of four projects, each focusing on a different aspect of data analytics and data science.
+
+| Task | Project | Focus Area | Dataset |
+|---|---|---|---|
+| 1 | Web Scraping | Data Collection & Cleaning | Books to Scrape |
+| 2 | Exploratory Data Analysis | EDA & Hypothesis Testing | Telco Customer Churn |
+| 3 | Data Visualization | Business Intelligence & Storytelling | Sample Superstore |
+| 4 | Sentiment Analysis | NLP & Emotion Detection | US Airline Tweets |
+
+### Technologies & Libraries Used
+
+- **Programming Language:** Python
+- **Data Manipulation:** Pandas, NumPy
+- **Web Scraping:** Requests, BeautifulSoup4
+- **Data Visualization:** Matplotlib, Seaborn
+- **Statistical Analysis:** SciPy
+- **Natural Language Processing:** NLTK (VADER), NRCLex
+- **Machine Learning Evaluation:** Scikit-learn
+
+---
+
+# 🔹 Task 1: Web Scraping & Data Cleaning
+
+**Directory:** `Task1_Web_Scraping/`
+
+### Objective
+
+To develop a structured web scraping pipeline that extracts book information from multiple pages of the Books to Scrape website, cleans and validates the collected data, and exports the results into CSV files for further analysis.
+
+### Key Implementations
+
+**1. HTTP Session & Pagination**
+
+- Uses `requests.Session()` for persistent HTTP connections.
+- Implements a custom User-Agent header.
+- Introduces a 1-second delay between requests.
+- Scrapes up to five pages of book listings.
+
+**2. Data Extraction**
+
+Uses BeautifulSoup to extract the following information:
+
+- Book Title
+- Price (£)
+- Rating (converted from text into numerical values from 1 to 5)
+- Rating Category
+- Availability
+- Product URL
+- Source Page
+
+**3. Data Cleaning & Validation**
+
+- Removes duplicate book records.
+- Converts price and rating values into numeric formats.
+- Handles missing values.
+- Validates price and rating ranges.
+
+**4. Data Analysis**
+
+Generates statistical summaries, including:
+
+- Total number of books collected.
+- Average, minimum, and maximum book prices.
+- Average rating.
+- Rating distribution.
+- Availability counts.
+- Page-wise collection statistics.
+
+### Generated Outputs
+
+**Location:** `Task1_Web_Scraping/output/`
+
+| File | Description |
+|---|---|
+| `books_dataset.csv` | Cleaned and validated book dataset |
+| `scraping_summary.csv` | Summary statistics and key scraping metrics |
+
+### How to Run
+
+```bash
+cd Task1_Web_Scraping
 pip install -r requirements.txt
 python web_scraping.py
-Task 2: Exploratory Data Analysis (Task2_EDA)ObjectivePerform comprehensive exploratory data analysis on the Telco Customer Churn dataset to uncover customer churn drivers, detect anomalies, validate hypotheses statistically, and document data-quality issues for downstream modeling.Key Implementation Details (eda_analysis.py)Structured EDA Framework: Answers 7 core business and data-quality questions covering overall churn rate, contract types, internet services, monthly charges, tenure, payment methods, and anomalies.Data Cleaning: Strips whitespace from categorical fields and coerces TotalCharges to numeric (identifying blank/whitespace records).Trends & Patterns:Segments customers into Tenure_Group bins (0-12, 13-24, 25-48, 49-72 months) to track churn rate and average monthly spend over tenure.Computes churn rates across Contract, InternetService, and PaymentMethod.Anomaly Detection: Applies both IQR and Z-score (|z| > 3) outlier detection on tenure, MonthlyCharges, and TotalCharges, and isolates long-term (tenure >= 60), high-billing (MonthlyCharges > 100) churned customers.Statistical Hypothesis Testing:Welch's Independent t-test & Mann-Whitney U test: Evaluates differences in MonthlyCharges between churned and retained customers.Chi-Square Test of Independence & Cramér's V: Measures the association and effect size between Contract type and Churn.Data Quality Audit: Reports missing/whitespace TotalCharges, duplicate rows/IDs, target class imbalance, customerID cardinality, redundant service categories (No internet service, No phone service), and numerical range checks.Outputs (Task2_EDA/)trends_patterns_anomalies.png — 3-panel visual covering churn by tenure group, churn by payment method, and tenure vs. TotalCharges with high-billing churn highlights.telco_eda_dashboard.png — 6-panel EDA dashboard covering overall churn, contract churn, internet service churn, monthly charges density, tenure vs. churn boxplot, and a numerical correlation heatmap.How to Runcd Task2_EDA
+```
+
+---
+
+# 🔹 Task 2: Exploratory Data Analysis (EDA)
+
+**Directory:** `Task2_EDA/`
+
+### Objective
+
+To perform comprehensive Exploratory Data Analysis on the Telco Customer Churn dataset to identify customer churn patterns, understand influencing factors, detect anomalies, perform statistical hypothesis testing, and examine data quality issues.
+
+### Key Implementations
+
+**1. Structured Exploratory Data Analysis**
+
+Investigates seven important business and data-quality questions related to:
+
+- Overall customer churn rate.
+- Contract types and churn.
+- Internet services and churn.
+- Monthly charges.
+- Customer tenure.
+- Payment methods.
+- Data anomalies and quality issues.
+
+**2. Data Cleaning**
+
+- Removes unnecessary whitespace from categorical variables.
+- Converts `TotalCharges` into numeric format.
+- Identifies blank and missing records.
+
+**3. Trend and Pattern Analysis**
+
+- Groups customers based on tenure (0–12, 13–24, 25–48, and 49–72 months).
+- Analyzes churn rates across different tenure groups.
+- Examines average monthly spending.
+- Compares churn rates across contract types, internet services, and payment methods.
+
+**4. Anomaly Detection**
+
+Uses two statistical approaches:
+
+- **IQR (Interquartile Range):** Identifies outliers based on quartiles.
+- **Z-Score:** Detects extreme values using the threshold |z| > 3.
+
+Analyzes outliers in tenure, MonthlyCharges, and TotalCharges.
+
+Also identifies long-term customers (tenure ≥ 60 months) with high monthly charges (> 100) who have churned.
+
+**5. Statistical Hypothesis Testing**
+
+Applies the following statistical tests:
+
+- **Welch's Independent Samples t-test:** Compares monthly charges between churned and retained customers.
+- **Mann–Whitney U Test:** Performs a non-parametric comparison of monthly charges.
+- **Chi-Square Test of Independence:** Examines the association between contract type and customer churn.
+- **Cramér's V:** Measures the strength of association between contract type and churn.
+
+**6. Data Quality Audit**
+
+Examines:
+
+- Missing and whitespace values.
+- Duplicate records and customer IDs.
+- Target class imbalance.
+- Customer ID uniqueness.
+- Redundant service categories.
+- Numerical range validity.
+
+### Generated Outputs
+
+**Location:** `Task2_EDA/`
+
+| File | Description |
+|---|---|
+| `telco_eda_dashboard.png` | Six-panel EDA dashboard covering churn, contract types, internet services, monthly charges, tenure, and numerical correlations |
+| `trends_patterns_anomalies.png` | Three-panel visualization showing tenure groups, payment methods, and tenure versus total charges with high-billing churn highlights |
+
+### How to Run
+
+```bash
+cd Task2_EDA
 pip install -r requirements.txt
 python eda_analysis.py
-Task 3: Data Visualization & Business Storytelling (Task3_Data_Visualization)ObjectiveTransform raw Superstore retail transaction data into executive dashboards, deep-dive charts, aggregated CSV summaries, and actionable business recommendations.Key Implementation Details (task3_visualization.py)Validation & Feature Engineering: Loads Sample - Superstore.csv (windows-1252 encoding), validates required columns, parses Order Date, and engineers Year, Month, YearMonth, Quarter, Profit Margin (%), and Discount (%).Executive KPIs: Computes Total Sales, Total Profit, Overall Profit Margin, Unique Orders, Average Order Value, and Unique Customers.Business Analysis: Evaluates monthly/quarterly trends, category and sub-category profitability (flagging loss-making sub-categories), customer segments, shipping modes, top 10 profitable states, regional × category profit matrices, and discount impact (<= 20% vs. > 20%, overall and per category).Outputs (Task3_Data_Visualization/Task3_Output/)Dashboards:superstore_executive_dashboard.png — KPI banner + 5-chart executive overviewsuperstore_portfolio_deepdive.png — Segment performance, shipping margin, and top 10 statesIndividual Charts:monthly_sales_profit.png, category_performance.png, subcategory_profitability.png, discount_analysis.png, category_discount_analysis.png, regional_profit_heatmap.png, customer_segment_analysis.png, shipping_mode_analysis.png, top_10_profitable_states.pngData Summaries & Report:category_summary.csv, segment_summary.csv, shipping_summary.csv, subcategory_summary.csv, monthly_performance.csv, discount_summary.csvbusiness_insights.txtHow to Runcd Task3_Data_Visualization
+```
+
+---
+
+# 🔹 Task 3: Data Visualization & Business Storytelling
+
+**Directory:** `Task3_Data_Visualization/`
+
+### Objective
+
+To transform raw Superstore retail transaction data into meaningful business insights using data analysis, statistical summaries, and professional visualizations. The project focuses on identifying sales trends, profitability patterns, customer segments, regional performance, and the impact of discounts.
+
+### Key Implementations
+
+**1. Data Validation & Feature Engineering**
+
+- Loads the Superstore dataset using Windows-1252 encoding.
+- Validates required dataset columns.
+- Converts Order Date into a datetime format.
+- Creates additional features such as Year, Month, YearMonth, and Quarter.
+- Calculates Profit Margin (%) and Discount (%).
+
+**2. Executive Business KPIs**
+
+Calculates important business performance indicators:
+
+- Total Sales.
+- Total Profit.
+- Overall Profit Margin.
+- Number of Unique Orders.
+- Average Order Value.
+- Number of Unique Customers.
+
+**3. Business Performance Analysis**
+
+Analyzes business performance across multiple dimensions:
+
+- **Time-Based Analysis:** Monthly and quarterly sales and profit trends.
+- **Category Analysis:** Sales and profitability across product categories.
+- **Subcategory Analysis:** Identifies profitable and loss-making subcategories.
+- **Customer Segment Analysis:** Compares performance across customer segments.
+- **Shipping Analysis:** Evaluates shipping modes and their profitability.
+- **Regional Analysis:** Examines profitability across regions and categories.
+- **State-Level Analysis:** Identifies the top 10 most profitable states.
+
+**4. Discount Impact Analysis**
+
+- Compares transactions with discounts ≤ 20% and > 20%.
+- Examines the relationship between discount levels and profitability.
+- Evaluates discount impact across individual product categories.
+
+### Generated Outputs
+
+**Location:** `Task3_Data_Visualization/Task3_Output/`
+
+**A. Executive Dashboards**
+
+| File | Description |
+|---|---|
+| `superstore_executive_dashboard.png` | Executive dashboard featuring key business KPIs and five analytical charts |
+| `superstore_portfolio_deepdive.png` | Detailed dashboard covering customer segments, shipping performance, and top 10 profitable states |
+
+**B. Individual Visualizations**
+
+| File | Description |
+|---|---|
+| `monthly_sales_profit.png` | Monthly sales and profit trends |
+| `category_performance.png` | Category-wise business performance |
+| `subcategory_profitability.png` | Subcategory-level profitability |
+| `discount_analysis.png` | Discount impact on profitability |
+| `category_discount_analysis.png` | Category-wise discount analysis |
+| `regional_profit_heatmap.png` | Regional and category profit comparison |
+| `customer_segment_analysis.png` | Customer segment performance |
+| `shipping_mode_analysis.png` | Shipping mode performance |
+| `top_10_profitable_states.png` | Top 10 profitable states |
+
+**C. CSV Reports & Business Insights**
+
+| File | Description |
+|---|---|
+| `category_summary.csv` | Category-wise performance metrics |
+| `segment_summary.csv` | Customer segment summaries |
+| `shipping_summary.csv` | Shipping mode performance |
+| `subcategory_summary.csv` | Subcategory profitability |
+| `monthly_performance.csv` | Monthly business performance |
+| `discount_summary.csv` | Discount analysis summary |
+| `business_insights.txt` | Key findings and actionable business recommendations |
+
+### How to Run
+
+```bash
+cd Task3_Data_Visualization
 pip install -r requirements.txt
 python task3_visualization.py
-Task 4: Sentiment Analysis & Emotion Detection (Task4_Sentiment_Analysis)ObjectiveAnalyze customer sentiment and emotional signals in US Airline tweets using lexicon-based NLP models, evaluate predictions against labeled ground truth, and visualize sentiment and emotion distributions across airlines.Key Implementation Details (src/)sentiment_analyzer.py:clean_text(): Removes URLs and @mentions, normalizes &amp; to and, and collapses extra whitespace.analyze_sentiment(): Uses NLTK's VADER (SentimentIntensityAnalyzer) to compute negative_score, neutral_score, positive_score, and compound_score, classifying tweets as positive (>= 0.05), negative (<= -0.05), or neutral.detect_emotions(): Uses NRCLex to count matches across 8 emotions (anger, anticipation, disgust, fear, joy, sadness, surprise, trust) and identify dominant_emotion.run_analysis.py:Loads data/raw/Tweets.csv, runs preprocessing, sentiment classification, and emotion detection.Evaluates predictions against airline_sentiment using scikit-learn (accuracy_score, classification_report, confusion_matrix).Exports summary tables, visualizations, and a business insights report (including lexicon limitations).visualizations.py:Generates overall sentiment, airline-level stacked counts, airline-level percentage proportions, and NRC emotion distribution charts.Outputs (Task4_Sentiment_Analysis/outputs/)Charts: sentiment_distribution.png, airline_sentiment.png, airline_sentiment_percentage.png, emotion_distribution.pngCSVs: analyzed_tweets.csv, sentiment_summary.csv, airline_sentiment_summary.csv, emotion_summary.csvReports: classification_report.txt, business_insights.txtHow to Runcd Task4_Sentiment_Analysis
+```
+
+---
+
+# 🔹 Task 4: Sentiment Analysis & Emotion Detection
+
+**Directory:** `Task4_Sentiment_Analysis/`
+
+### Objective
+
+To analyze customer opinions and emotional patterns expressed in US Airline tweets using Natural Language Processing (NLP). The project applies lexicon-based sentiment analysis and emotion detection to classify tweets, evaluate prediction performance against existing labels, and generate meaningful visual insights.
+
+### Key Implementations
+
+**1. Text Preprocessing**
+
+Implemented in `sentiment_analyzer.py`:
+
+- Removes URLs and user mentions.
+- Replaces HTML-encoded `&amp;` with "and".
+- Normalizes text.
+- Removes unnecessary whitespace.
+
+**2. Sentiment Analysis Using VADER**
+
+Uses NLTK's VADER (Valence Aware Dictionary and sEntiment Reasoner) to calculate:
+
+- Negative Score.
+- Neutral Score.
+- Positive Score.
+- Compound Score.
+
+Classifies tweets based on compound scores:
+
+| Compound Score | Sentiment |
+|---|---|
+| ≥ 0.05 | Positive |
+| ≤ -0.05 | Negative |
+| Between -0.05 and 0.05 | Neutral |
+
+**3. Emotion Detection Using NRCLex**
+
+Uses NRCLex to identify eight different emotions:
+
+1. Anger
+2. Anticipation
+3. Disgust
+4. Fear
+5. Joy
+6. Sadness
+7. Surprise
+8. Trust
+
+Identifies the dominant emotion expressed in each tweet.
+
+**4. Sentiment Classification & Evaluation**
+
+Implemented in `run_analysis.py`:
+
+- Loads the raw Tweets dataset.
+- Performs text preprocessing.
+- Applies VADER sentiment analysis.
+- Performs emotion detection using NRCLex.
+- Compares predicted sentiment with the existing `airline_sentiment` labels.
+- Evaluates classification performance using Scikit-learn.
+
+Evaluation metrics and tools include:
+
+- Accuracy Score.
+- Classification Report.
+- Confusion Matrix.
+
+**5. Data Visualization**
+
+Implemented in `visualizations.py`.
+
+Generates visualizations covering:
+
+- Overall sentiment distribution.
+- Airline-wise sentiment counts.
+- Airline-wise sentiment percentages.
+- Emotion distribution.
+
+**6. Business Insights**
+
+Generates a business insights report highlighting important customer feedback patterns and limitations of lexicon-based NLP approaches.
+
+### Generated Outputs
+
+**Location:** `Task4_Sentiment_Analysis/outputs/`
+
+**A. Visualizations**
+
+| File | Description |
+|---|---|
+| `sentiment_distribution.png` | Overall positive, negative, and neutral sentiment distribution |
+| `airline_sentiment.png` | Airline-wise sentiment counts |
+| `airline_sentiment_percentage.png` | Airline-wise sentiment percentages |
+| `emotion_distribution.png` | Distribution of detected emotions |
+
+**B. CSV Files**
+
+| File | Description |
+|---|---|
+| `analyzed_tweets.csv` | Preprocessed tweets with sentiment and emotion results |
+| `sentiment_summary.csv` | Overall sentiment summary |
+| `airline_sentiment_summary.csv` | Airline-wise sentiment summary |
+| `emotion_summary.csv` | Emotion distribution summary |
+
+**C. Reports**
+
+| File | Description |
+|---|---|
+| `classification_report.txt` | Classification evaluation results |
+| `business_insights.txt` | Key findings, observations, and business insights |
+
+### How to Run
+
+```bash
+cd Task4_Sentiment_Analysis
 pip install pandas nltk NRCLex scikit-learn matplotlib seaborn
 python -m src.run_analysis
-PrerequisitesPython 3.8+pip (and optionally a virtual environment such as venv)Task-specific dependencies listed in each task's requirements.txt (or installed via pip for Task 4)
+```
+
+---
+
+## ⚙️ Prerequisites & Installation
+
+### Requirements
+
+- Python 3.8 or above.
+- pip (Python package installer).
+- Visual Studio Code or any Python-compatible code editor.
+- Internet connection for Task 1 web scraping.
+
+### Installation Guide
+
+**1. Clone the Repository**
+
+```bash
+git clone https://github.com/dhivyarajesh7614-creator/Data-Analysis.git
+```
+
+**2. Navigate to the Project Directory**
+
+```bash
+cd Data-Analysis
+```
+
+**3. Install Dependencies**
+
+Each task has its own `requirements.txt` file, allowing dependencies to be installed separately.
+
+For example, to install Task 1 dependencies:
+
+```bash
+cd Task1_Web_Scraping
+pip install -r requirements.txt
+```
+
+Repeat the process for the other tasks.
+
+**Note:** Task 4 dependencies can be installed using the installation command provided in its respective section.
+
+---
+
+## 🎯 Skills Demonstrated
+
+Through these projects, the portfolio demonstrates practical experience in:
+
+- Python Programming.
+- Web Scraping and Data Collection.
+- Data Cleaning and Preprocessing.
+- Exploratory Data Analysis (EDA).
+- Statistical Analysis and Hypothesis Testing.
+- Outlier and Anomaly Detection.
+- Data Visualization and Dashboard Development.
+- Business Intelligence and Data Storytelling.
+- Natural Language Processing (NLP).
+- Sentiment Analysis and Emotion Detection.
+- Data Interpretation and Insight Generation.
+- CSV Data Export and Reporting.
+
+---
+
+## 👩‍💻 Author
+
+**Dhivya R**
+
+Data Science Student | Aspiring Data Analyst
+
+GitHub: [dhivyarajesh7614-creator](https://github.com/dhivyarajesh7614-creator)
+
+---
+
+*This portfolio represents my continuous learning and practical exploration of Python, Data Analytics, and Data Science through real-world datasets and hands-on projects.*
