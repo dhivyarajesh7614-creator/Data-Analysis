@@ -1,292 +1,259 @@
+# Task 4 – Sentiment Analysis
+
+## 📌 Project Overview
+
+This project focuses on analyzing textual data using Natural Language Processing (NLP) techniques to identify sentiment and emotional patterns in customer feedback.
+
+The project uses an airline tweets dataset to classify tweets into three sentiment categories: **Positive, Negative, and Neutral**. It also performs emotion detection, analyzes sentiment patterns across different airlines, generates visualizations, and produces business insights.
+
+The objective is to understand public opinion, identify customer satisfaction patterns, and generate useful insights that can support business decision-making.
+
+## 🎯 Objectives
+
+- Analyze text data and classify it as positive, negative, or neutral.
+- Apply text preprocessing techniques to clean textual data.
+- Perform sentiment analysis using lexicon-based analysis.
+- Detect emotions expressed in customer feedback.
+- Analyze sentiment distribution across different airlines.
+- Evaluate sentiment classification using accuracy, classification report, and confusion matrix.
+- Visualize sentiment and emotion patterns.
+- Generate business insights and recommendations based on the analysis.
+
+## 🛠️ Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Python | Programming language |
+| Pandas | Data loading, preprocessing, and analysis |
+| Scikit-learn | Classification evaluation metrics |
+| NLP | Text preprocessing and sentiment analysis |
+| Matplotlib / Seaborn | Data visualization (as used in the visualization module) |
+| CSV | Dataset handling and result storage |
 
-from pathlib import Path
-import sys
-import pandas as pd
+## 📂 Project Structure
 
-from sklearn.metrics import (
-    accuracy_score,
-    classification_report,
-    confusion_matrix
-)
+```text
+Task4_Sentiment_Analysis/
+│
+├── README.md
+├── requirements.txt
+├── .gitignore
+│
+├── data/
+│   └── raw/
+│       └── Tweets.csv
+│
+├── src/
+│   ├── __init__.py
+│   ├── run_analysis.py
+│   ├── sentiment_analyzer.py
+│   └── visualizations.py
+│
+└── outputs/
+    ├── airline_sentiment.png
+    ├── airline_sentiment_percentage.png
+    ├── emotion_distribution.png
+    ├── sentiment_distribution.png
+    │
+    ├── airline_sentiment_summary.csv
+    ├── analyzed_tweets.csv
+    ├── emotion_summary.csv
+    └── sentiment_summary.csv
+    │
+    ├── business_insights.txt
+    └── classification_report.txt
+```
 
-from src.sentiment_analyzer import (
-    clean_text,
-    analyze_sentiment,
-    detect_emotions,
-    EMOTIONS
-)
+## 📊 Dataset
 
-from src.visualizations import create_visualizations
+**Dataset:** Tweets.csv
 
+The project uses an airline tweets dataset containing customer opinions and feedback about different airlines.
 
-# Project paths
-BASE_DIR = Path(__file__).resolve().parents[1]
+The dataset is stored in:
 
-DATA_PATH = BASE_DIR / "data" / "raw" / "Tweets.csv"
+```text
+data/raw/Tweets.csv
+```
 
-OUTPUT_DIR = BASE_DIR / "outputs"
+The analysis requires a `text` column containing tweet content.
 
-OUTPUT_DIR.mkdir(exist_ok=True)
+The following additional columns are used when available:
 
+- `airline` – Identifies the airline associated with the tweet.
+- `airline_sentiment` – Contains the original sentiment labels used for evaluating the predicted sentiment.
 
-# Main function
-def main():
+## ⚙️ Project Workflow
 
-    print("=" * 60)
-    print("TASK 4: SENTIMENT ANALYSIS")
-    print("=" * 60)
+### 1. Data Loading
 
-    # Load dataset
-    if not DATA_PATH.exists():
-        print("ERROR: Tweets.csv not found!")
-        print(f"Expected location: {DATA_PATH}")
-        sys.exit(1)
+- Loads the Tweets.csv dataset using Pandas.
+- Checks whether the dataset exists.
+- Validates the presence of the required `text` column.
+- Displays the total number of records.
 
-    df = pd.read_csv(DATA_PATH)
+### 2. Text Preprocessing
 
-    print("\nDataset loaded successfully!")
-    print("Total records:", len(df))
+- Removes records with missing text.
+- Applies the `clean_text()` function to preprocess tweet content.
+- Stores the processed text in a new column named `cleaned_text`.
 
-    # Validate columns
-    if "text" not in df.columns:
-        raise ValueError("Dataset must contain a 'text' column.")
+### 3. Sentiment Analysis
 
-    # Text preprocessing
-    df = df.dropna(subset=["text"]).copy()
+- Analyzes the cleaned text.
+- Classifies each tweet into one of three categories:
+  - Positive
+  - Neutral
+  - Negative
+- Stores the predicted sentiment in the dataset.
 
-    df["cleaned_text"] = df["text"].apply(clean_text)
+### 4. Emotion Detection
 
-    print("\nText preprocessing completed!")
+- Applies emotion detection to the cleaned tweets.
+- Identifies emotional patterns using the implemented emotion detection function.
+- Stores the detected emotion results for further analysis.
 
-    # Sentiment analysis
-    print("\nPerforming sentiment analysis...")
+### 5. Sentiment Analysis and Summary
 
-    sentiment_results = df["cleaned_text"].apply(
-        analyze_sentiment
-    ).apply(pd.Series)
+- Calculates the total number of positive, neutral, and negative tweets.
+- Computes the percentage distribution of each sentiment.
+- Generates an overall sentiment summary.
+- Performs airline-wise sentiment analysis when airline information is available.
 
-    df = pd.concat(
-        [df, sentiment_results],
-        axis=1
-    )
+### 6. Model Evaluation
 
-    print("Sentiment classification completed!")
+When the original `airline_sentiment` column is available, the project compares the predicted sentiment with the original sentiment labels.
 
-    # Emotion detection
-    print("\nDetecting emotions...")
+The evaluation includes:
 
-    emotion_results = df["cleaned_text"].apply(
-        detect_emotions
-    ).apply(pd.Series)
+- **Accuracy Score:** Measures the proportion of correctly classified tweets.
+- **Classification Report:** Provides precision, recall, and F1-score.
+- **Confusion Matrix:** Shows the comparison between actual and predicted sentiment categories.
 
-    df = pd.concat(
-        [df, emotion_results],
-        axis=1
-    )
-
-    print("Emotion detection completed!")
-
-    # Overall sentiment summary
-    sentiment_summary = (
-        df["predicted_sentiment"]
-        .value_counts()
-        .reindex(
-            ["positive", "neutral", "negative"],
-            fill_value=0
-        )
-        .rename_axis("Sentiment")
-        .reset_index(name="Count")
-    )
-
-    sentiment_summary["Percentage"] = (
-        sentiment_summary["Count"] / len(df) * 100
-    ).round(2)
-
-    sentiment_summary.to_csv(
-        OUTPUT_DIR / "sentiment_summary.csv",
-        index=False
-    )
-
-    print("\nSENTIMENT SUMMARY")
-    print(sentiment_summary.to_string(index=False))
-
-    # Airline-wise analysis
-    if "airline" in df.columns:
-
-        airline_summary = pd.crosstab(
-            df["airline"],
-            df["predicted_sentiment"]
-        )
-
-        airline_summary = airline_summary.reindex(
-            columns=["positive", "neutral", "negative"],
-            fill_value=0
-        )
-
-        airline_summary.to_csv(
-            OUTPUT_DIR / "airline_sentiment_summary.csv"
-        )
-
-    # Emotion summary
-    emotion_summary = pd.DataFrame({
-        "Emotion": EMOTIONS,
-        "Count": [
-            df[emotion].sum()
-            for emotion in EMOTIONS
-        ]
-    })
-
-    emotion_summary.to_csv(
-        OUTPUT_DIR / "emotion_summary.csv",
-        index=False
-    )
-
-    # Model evaluation using original labels
-    if "airline_sentiment" in df.columns:
-
-        actual = (
-            df["airline_sentiment"]
-            .astype(str)
-            .str.lower()
-            .str.strip()
-        )
-
-        valid_labels = actual.isin(
-            ["positive", "negative", "neutral"]
-        )
-
-        y_true = actual[valid_labels]
-
-        y_pred = df.loc[
-            valid_labels,
-            "predicted_sentiment"
-        ]
-
-        report = classification_report(
-            y_true,
-            y_pred,
-            labels=["positive", "neutral", "negative"],
-            zero_division=0
-        )
-
-        accuracy = accuracy_score(
-            y_true,
-            y_pred
-        )
-
-        matrix = confusion_matrix(
-            y_true,
-            y_pred,
-            labels=["positive", "neutral", "negative"]
-        )
-
-        with open(
-            OUTPUT_DIR / "classification_report.txt",
-            "w",
-            encoding="utf-8"
-        ) as file:
-
-            file.write("MODEL EVALUATION\n")
-            file.write("=" * 40 + "\n")
-            file.write(f"Accuracy: {accuracy:.4f}\n\n")
-            file.write(report)
-            file.write("\n\nConfusion Matrix:\n")
-            file.write(str(matrix))
+The evaluation results are saved in `classification_report.txt`.
 
-        print("\nMODEL ACCURACY:", round(accuracy * 100, 2), "%")
+### 7. Data Visualization
 
-    else:
-        print("\nOriginal sentiment labels not found.")
-        print("Classification evaluation skipped.")
+Generates visual representations to understand sentiment and emotion patterns.
 
-    # Save analyzed data
-    df.to_csv(
-        OUTPUT_DIR / "analyzed_tweets.csv",
-        index=False
-    )
+The visualizations include:
 
-    # Create visualizations
-    print("\nGenerating visualizations...")
+- Overall sentiment distribution.
+- Airline-wise sentiment analysis.
+- Airline sentiment percentage.
+- Emotion distribution.
 
-    create_visualizations(
-        df,
-        OUTPUT_DIR
-    )
+### 8. Business Insights
 
-    # Business insights
-    total = len(df)
+Generates a business insights report containing:
 
-    positive = (
-        df["predicted_sentiment"] == "positive"
-    ).sum()
+- Total tweets analyzed.
+- Positive, negative, and neutral tweet counts.
+- Sentiment percentages.
+- Business recommendations.
+- Limitations of the analysis.
 
-    negative = (
-        df["predicted_sentiment"] == "negative"
-    ).sum()
+## 📈 Project Outputs
 
-    neutral = (
-        df["predicted_sentiment"] == "neutral"
-    ).sum()
+All generated results are saved in the `outputs/` directory.
 
-    insights = f"""
-TASK 4: SENTIMENT ANALYSIS REPORT
-================================
+### Visualizations
 
-Total Tweets Analyzed: {total}
+| Output File | Description |
+|---|---|
+| `sentiment_distribution.png` | Displays the overall distribution of positive, neutral, and negative tweets. |
+| `airline_sentiment.png` | Visualizes sentiment distribution across airlines. |
+| `airline_sentiment_percentage.png` | Shows airline-wise sentiment percentages. |
+| `emotion_distribution.png` | Displays the distribution of detected emotions. |
 
-Positive Tweets: {positive}
-Negative Tweets: {negative}
-Neutral Tweets: {neutral}
+### CSV Reports
 
-Positive Percentage: {positive / total * 100:.2f}%
-Negative Percentage: {negative / total * 100:.2f}%
-Neutral Percentage: {neutral / total * 100:.2f}%
+| Output File | Description |
+|---|---|
+| `analyzed_tweets.csv` | Contains the original data along with cleaned text, predicted sentiment, and emotion results. |
+| `sentiment_summary.csv` | Contains sentiment counts and percentages. |
+| `airline_sentiment_summary.csv` | Contains airline-wise sentiment counts. |
+| `emotion_summary.csv` | Contains the count of detected emotions. |
 
-BUSINESS RECOMMENDATIONS
-------------------------
+### Text Reports
 
-1. Investigate recurring negative customer feedback.
+| Output File | Description |
+|---|---|
+| `classification_report.txt` | Contains accuracy, precision, recall, F1-score, and confusion matrix when original labels are available. |
+| `business_insights.txt` | Contains sentiment statistics, business recommendations, and analysis limitations. |
 
-2. Identify positive customer experiences and
-   use them to improve marketing strategies.
+## 💡 Business Insights and Applications
 
-3. Analyze neutral tweets to understand customer
-   questions and information requirements.
+The results of sentiment analysis can help businesses:
 
-4. Compare sentiment percentages across airlines
-   to identify areas requiring attention.
+1. Identify recurring negative customer feedback and areas that require improvement.
+2. Understand positive customer experiences and use them to improve marketing strategies.
+3. Analyze neutral feedback to understand customer questions and information requirements.
+4. Compare sentiment patterns across airlines to identify areas requiring attention.
+5. Understand common emotional signals in customer feedback.
 
-5. Use emotion detection to understand common
-   emotional signals in customer feedback.
+## ⚠️ Limitations
 
-LIMITATIONS
------------
+- Lexicon-based sentiment analysis may not fully understand sarcasm, context, slang, or domain-specific expressions.
+- Emotion detection is based on word matches and does not necessarily represent a person's actual emotional state.
+- The dataset contains historical tweets from 2015.
+- Classification evaluation is performed only when the original sentiment labels are available.
 
-Lexicon-based analysis may not understand sarcasm,
-context, slang or every domain-specific expression.
+## 🚀 Installation and Execution
 
-Emotion detection represents word matches and does
-not prove a person's actual emotional state.
+### 1. Clone the Repository
 
-The dataset contains historical tweets from 2015.
-"""
+```bash
+git clone <your-repository-url>
+```
 
-    with open(
-        OUTPUT_DIR / "business_insights.txt",
-        "w",
-        encoding="utf-8"
-    ) as file:
+### 2. Navigate to the Project Directory
 
-        file.write(insights)
+```bash
+cd Task4_Sentiment_Analysis
+```
 
-    print("\nBusiness insights report generated!")
+### 3. Create a Virtual Environment (Recommended)
 
-    print("\n" + "=" * 60)
-    print("TASK 4 COMPLETED SUCCESSFULLY!")
-    print("=" * 60)
+```bash
+python -m venv .venv
+```
 
-    print("All results saved in:", OUTPUT_DIR)
+Activate it:
 
+**Windows:**
+```bash
+.venv\Scripts\activate
+```
 
-if __name__ == "__main__":
-    main()
+**Linux / macOS:**
+```bash
+source .venv/bin/activate
+```
+
+### 4. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 5. Run the Project
+
+```bash
+python -m src.run_analysis
+```
+
+After successful execution, the generated visualizations, CSV summaries, classification report, and business insights will be available in the `outputs/` directory.
+
+## 🏁 Conclusion
+
+This project demonstrates the application of Natural Language Processing and sentiment analysis to real-world textual data.
+
+By combining text preprocessing, sentiment classification, emotion detection, evaluation metrics, and data visualization, the project transforms raw customer feedback into meaningful information.
+
+The generated reports and visualizations help understand customer opinions, identify sentiment patterns, and support data-driven business decisions.
+
+---
+
+**Internship:** CodeAlpha – Data Analytics Internship  
+**Task:** Task 4 – Sentiment Analysis
