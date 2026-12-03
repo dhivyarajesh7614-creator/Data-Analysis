@@ -1,0 +1,31 @@
+SUPERSTORE DATA VISUALIZATION AND BUSINESS INSIGHTS
+=================================================================
+
+EXECUTIVE KPIs
+-----------------------------------------------------------------
+Total Sales: $2,297,200.86
+Total Profit: $286,397.02
+Profit Margin: 12.47%
+Unique Orders: 5,009
+Average Order Value: $458.61
+
+KEY BUSINESS INSIGHTS
+-----------------------------------------------------------------
+1. PROFITABILITY: Technology is the highest-profit category with $145,454.95 profit.
+
+2. CUSTOMER SEGMENT: Consumer generates the highest revenue, accounting for 50.56% of total sales.
+
+3. SHIPPING: First Class has the highest weighted profit margin at 13.93%.
+
+4. LOSS CONTROL: Investigate Tables, which has the lowest sub-category profit ($-17,725.48).
+
+5. DISCOUNT STRATEGY: Records with discounts above 20% have lower average profit than records with discounts up to 20%. Review high-discount pricing policies.
+
+
+LOSS-MAKING SUB-CATEGORIES
+-----------------------------------------------------------------
+Tables: $-17,725.48
+Bookcases: $-3,472.56
+Supplies: $-1,189.10
+
+Note: These findings describe associations in the available dataset and do not establish causation.

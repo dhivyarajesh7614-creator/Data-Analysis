@@ -1,0 +1,41 @@
+
+TASK 4: SENTIMENT ANALYSIS REPORT
+================================
+
+Total Tweets Analyzed: 14640
+
+Positive Tweets: 6111
+Negative Tweets: 5083
+Neutral Tweets: 3446
+
+Positive Percentage: 41.74%
+Negative Percentage: 34.72%
+Neutral Percentage: 23.54%
+
+BUSINESS RECOMMENDATIONS
+------------------------
+
+1. Investigate recurring negative customer feedback.
+
+2. Identify positive customer experiences and
+   use them to improve marketing strategies.
+
+3. Analyze neutral tweets to understand customer
+   questions and information requirements.
+
+4. Compare sentiment percentages across airlines
+   to identify areas requiring attention.
+
+5. Use emotion detection to understand common
+   emotional signals in customer feedback.
+
+LIMITATIONS
+-----------
+
+Lexicon-based analysis may not understand sarcasm,
+context, slang or every domain-specific expression.
+
+Emotion detection represents word matches and does
+not prove a person's actual emotional state.
+
+The dataset contains historical tweets from 2015.

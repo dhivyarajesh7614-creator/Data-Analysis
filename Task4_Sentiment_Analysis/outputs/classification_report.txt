@@ -1,0 +1,19 @@
+MODEL EVALUATION
+========================================
+Accuracy: 0.5428
+
+              precision    recall  f1-score   support
+
+    positive       0.34      0.87      0.49      2363
+     neutral       0.38      0.43      0.40      3099
+    negative       0.90      0.50      0.64      9178
+
+    accuracy                           0.54     14640
+   macro avg       0.54      0.60      0.51     14640
+weighted avg       0.70      0.54      0.57     14640
+
+
+Confusion Matrix:
+[[2058  217   88]
+ [1343 1325  431]
+ [2710 1904 4564]]
