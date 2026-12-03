@@ -483,13 +483,7 @@ python -m src.run_analysis
 git clone https://github.com/dhivyarajesh7614-creator/Data-Analysis.git
 ```
 
-**2. Navigate to the Project Directory**
-
-```bash
-cd Data-Analysis
-```
-
-**3. Install Dependencies**
+**2. Install Dependencies**
 
 Each task has its own `requirements.txt` file, allowing dependencies to be installed separately.
 
